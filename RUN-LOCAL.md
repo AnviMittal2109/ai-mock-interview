@@ -1,0 +1,1 @@
+Copy backend/.env from your original project (not included here). Copy .env.local.example to .env.local. Use a separate test database if possible. In backend run npm ci then npm run dev. In root run npm ci then npm run dev. Test with two accounts before deployment. Interview type is selected at creation; existing interviews remain Technical. No live testing performed.
