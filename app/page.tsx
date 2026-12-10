@@ -844,8 +844,25 @@ className={`mt-5 rounded-xl border p-5 ${
   </h4>
 
   <p className="whitespace-pre-wrap leading-7 text-slate-700 dark:text-slate-300">
-    {evaluation.feedback}
-  </p>
+  {evaluation.feedback}
+</p>
+
+<button
+  type="button"
+  onClick={async () => {
+    try {
+      await navigator.clipboard.writeText(
+        `Score: ${evaluation.score}/100\n\nAI Feedback:\n${evaluation.feedback}`
+      );
+      alert("Feedback copied successfully!");
+    } catch {
+      alert("Unable to copy feedback.");
+    }
+  }}
+  className="mt-4 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
+>
+  📋 Copy Feedback
+</button>
 
 </div>
 
