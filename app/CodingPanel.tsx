@@ -48,6 +48,7 @@ export default function CodingPanel({
   const [company, setCompany] = useState("");
   const [role, setRole] = useState("");
   const [index, setIndex] = useState(0);
+  const [flagged, setFlagged] = useState<number[]>([]);
   const [codes, setCodes] = useState<string[]>(["", "", ""]);
   const [languages, setLanguages] = useState<number[]>([71, 71, 71]);
   const [input, setInput] = useState("");
@@ -89,6 +90,7 @@ export default function CodingPanel({
   function loadAssessment(data: Assessment) {
     setAssessment(data);
     setIndex(0);
+    setFlagged([]);
 
     setCodes(
       data.questions.map((_, i) => data.codes?.[i] || "")
@@ -354,13 +356,16 @@ export default function CodingPanel({
                 key={i}
                 disabled={busy}
                 onClick={() => changeQuestion(i)}
-                className={`rounded-lg border px-4 py-2 ${
-                  index === i
-                    ? "bg-indigo-600 text-white shadow-md"
-                    : ""
-                }`}
+                className={`rounded-xl border px-4 py-3 font-semibold transition ${
+  flagged.includes(i)
+    ? "border-amber-500 bg-amber-400 text-black"
+    : index === i
+    ? "bg-indigo-600 text-white shadow-md"
+    : "border-slate-500 hover:border-indigo-500"
+}`}
               >
-                Q{i + 1} ({assessment.scores?.[i] || 0}/3)
+               {flagged.includes(i) && "⚑ "}
+Q{i + 1} ({assessment.scores?.[i] || 0}/3)
               </button>
             ))}
           </div>
@@ -467,6 +472,35 @@ export default function CodingPanel({
             >
               Next Question
             </button>
+            <button
+  type="button"
+  disabled={ended || busy || index === assessment.questions.length - 1}
+  onClick={() => changeQuestion(index + 1)}
+  className="rounded-xl border border-indigo-500 px-5 py-3 font-semibold text-indigo-500 transition hover:bg-indigo-500/10 disabled:opacity-50"
+>
+  Skip Question →
+</button>
+            <button
+  type="button"
+  disabled={ended || busy}
+  aria-pressed={flagged.includes(index)}
+  onClick={() =>
+    setFlagged((old) =>
+      old.includes(index)
+        ? old.filter((i) => i !== index)
+        : [...old, index]
+    )
+  }
+  className={`rounded-xl border px-5 py-3 font-semibold transition disabled:opacity-50 ${
+    flagged.includes(index)
+      ? "border-amber-500 bg-amber-500 text-black"
+      : "border-amber-500 text-amber-500 hover:bg-amber-500/10"
+  }`}
+>
+  {flagged.includes(index)
+    ? "⚑ Remove Flag"
+    : "⚐ Flag for Review"}
+</button>
 
             {!assessment.finished && (
               <button
