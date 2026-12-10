@@ -457,106 +457,245 @@ function handleVoiceInput() {
   recognition.start();
 }
 
+
 if (!token) {
   return (
-<main className="flex min-h-screen items-center justify-center bg-[#f5f6f2] px-4 py-10">      <div className="w-full max-w-md rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
-        <h1 className="text-3xl font-bold tracking-tight text-stone-900">
-  InterviewPrep
-</h1>
+    <main className="min-h-screen bg-slate-50 p-4 sm:p-8">
+      <div className="mx-auto grid min-h-[90vh] max-w-7xl overflow-hidden rounded-3xl bg-white shadow-xl lg:grid-cols-2">
 
-        <p className="mt-2 text-slate-500">
-          {authMode === "login"
-            ? "Welcome back! Log in to continue."
-            : "Create an account to start practicing."}
-        </p>
+        {/* LEFT SIDE - Branding */}
 
-        <div className="mt-6 grid grid-cols-2 rounded-xl bg-slate-100 p-1">
-          <button
-            type="button"
-            onClick={() => {
-              setAuthMode("login");
-              setAuthError("");
-            }}
-            className={`rounded-lg py-2 font-semibold ${
-              authMode === "login"
-                ? "bg-white text-emerald-800 shadow-sm"
-                : "text-slate-500"
-            }`}
-          >
-            Login
-          </button>
+        <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-indigo-700 p-12 text-white lg:flex">
 
-          <button
-            type="button"
-            onClick={() => {
-              setAuthMode("signup");
-              setAuthError("");
-            }}
-            className={`rounded-lg py-2 font-semibold ${
-              authMode === "signup"
-                ? "bg-white text-emerald-800 shadow-sm"
-                : "text-slate-500"
-            }`}
-          >
-            Sign up
-          </button>
+          <div className="flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 text-2xl">
+              ✦
+            </div>
+            <span className="text-2xl font-bold">
+              InterviewPrep AI
+            </span>
+          </div>
+
+          <div>
+            <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold tracking-widest text-indigo-200">
+              AI-POWERED CAREER PLATFORM
+            </span>
+
+            <div className="my-10 flex h-32 w-32 items-center justify-center rounded-3xl border border-white/20 bg-white/10 shadow-2xl backdrop-blur-xl">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                className="h-20 w-20 text-indigo-200"
+              >
+                <rect x="3" y="6" width="18" height="14" rx="4" />
+                <path d="M12 2v4M9 15h6" />
+                <circle cx="8" cy="11" r="1" />
+                <circle cx="16" cy="11" r="1" />
+              </svg>
+            </div>
+
+            <h1 className="text-5xl font-bold leading-tight tracking-tight">
+              Your next opportunity starts here.
+            </h1>
+
+            <p className="mt-5 text-lg leading-8 text-indigo-200">
+              Build confidence, sharpen your skills and prepare
+              for your dream career with AI.
+            </p>
+
+            <div className="mt-8 space-y-4">
+              {[
+                "Personalized AI mock interviews",
+                "Interactive video interview practice",
+                "Timed coding assessments",
+                "Detailed performance feedback",
+              ].map((feature) => (
+                <div
+                  key={feature}
+                  className="flex items-center gap-3 text-sm text-indigo-100"
+                >
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-400/20 text-indigo-200">
+                    ✓
+                  </span>
+                  {feature}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <p className="mt-10 text-sm text-indigo-300">
+            Practice today. Progress tomorrow.
+          </p>
         </div>
 
-        <form onSubmit={handleAuthSubmit} className="mt-6 space-y-4">
-          {authMode === "signup" && (
-            <input
-              type="text"
-              value={authName}
-              onChange={(e) => setAuthName(e.target.value)}
-              placeholder="Your name"
-              required
-              className="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15"
-            />
-          )}
+        {/* RIGHT SIDE - Login and Signup */}
 
-          <input
-            type="email"
-            value={authEmail}
-            onChange={(e) => setAuthEmail(e.target.value)}
-            placeholder="Email address"
-            required
-            className="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none focus:border-indigofocus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15-500"
-          />
+        <div className="flex items-center justify-center px-6 py-12 sm:px-12">
 
-          <input
-            type="password"
-            value={authPassword}
-            onChange={(e) => setAuthPassword(e.target.value)}
-            placeholder="Password (minimum 8 characters)"
-            minLength={8}
-            required
-            className="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none focus:border-emerald-700"
-          />
+          <div className="w-full max-w-md">
 
-          {authError && (
-            <p className="text-sm text-red-600">{authError}</p>
-          )}
+            <p className="mb-6 text-sm font-bold tracking-widest text-indigo-600">
+              INTERVIEWPREP AI
+            </p>
 
-          <button
-            type="submit"
-            disabled={authLoading}
-            className="w-full rounded-xl bg-emerald-800 px-4 py-3 font-semibold text-white transition hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {authLoading
-              ? "Please wait..."
-              : authMode === "login"
-                ? "Login"
-                : "Create account"}
-          </button>
-        </form>
+            <h2 className="text-4xl font-bold tracking-tight text-slate-900">
+              {authMode === "login"
+                ? "Welcome back!"
+                : "Create your account"}
+            </h2>
 
-        <p className="mt-5 text-center text-sm text-slate-500">
-          Practice today. Progress tomorrow.
-        </p>
+            <p className="mt-3 text-slate-500">
+              {authMode === "login"
+                ? "Sign in to continue your preparation."
+                : "Start your journey towards interview success."}
+            </p>
+
+            <div className="mt-8 grid grid-cols-2 rounded-xl bg-slate-100 p-1.5">
+
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthMode("login");
+                  setAuthError("");
+                }}
+                className={`rounded-lg py-3 text-sm font-semibold transition ${
+                  authMode === "login"
+                    ? "bg-white text-indigo-700 shadow-sm"
+                    : "text-slate-500"
+                }`}
+              >
+                Login
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthMode("signup");
+                  setAuthError("");
+                }}
+                className={`rounded-lg py-3 text-sm font-semibold transition ${
+                  authMode === "signup"
+                    ? "bg-white text-indigo-700 shadow-sm"
+                    : "text-slate-500"
+                }`}
+              >
+                Sign up
+              </button>
+
+            </div>
+
+            <form
+              onSubmit={handleAuthSubmit}
+              className="mt-8 space-y-5"
+            >
+
+              {authMode === "signup" && (
+                <div>
+                  <label
+                    htmlFor="auth-name"
+                    className="mb-2 block text-sm font-semibold text-slate-700"
+                  >
+                    Full name
+                  </label>
+
+                  <input
+                    id="auth-name"
+                    type="text"
+                    value={authName}
+                    onChange={(e) => setAuthName(e.target.value)}
+                    placeholder="Enter your full name"
+                    autoComplete="name"
+                    required
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                  />
+                </div>
+              )}
+
+              <div>
+                <label
+                  htmlFor="auth-email"
+                  className="mb-2 block text-sm font-semibold text-slate-700"
+                >
+                  Email address
+                </label>
+
+                <input
+                  id="auth-email"
+                  type="email"
+                  value={authEmail}
+                  onChange={(e) => setAuthEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  autoComplete="email"
+                  required
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="auth-password"
+                  className="mb-2 block text-sm font-semibold text-slate-700"
+                >
+                  Password
+                </label>
+
+                <input
+                  id="auth-password"
+                  type="password"
+                  value={authPassword}
+                  onChange={(e) => setAuthPassword(e.target.value)}
+                  placeholder="Minimum 8 characters"
+                  autoComplete={
+                    authMode === "login"
+                      ? "current-password"
+                      : "new-password"
+                  }
+                  minLength={8}
+                  required
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                />
+              </div>
+
+              {authError && (
+                <div
+                  role="alert"
+                  className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-600"
+                >
+                  {authError}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={authLoading}
+                className="flex w-full items-center justify-center gap-3 rounded-xl bg-indigo-600 px-5 py-4 font-semibold text-white shadow-lg shadow-indigo-200 transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {authLoading && (
+                  <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                )}
+
+                {authLoading
+                  ? "Please wait..."
+                  : authMode === "login"
+                    ? "Sign in →"
+                    : "Create account →"}
+              </button>
+
+            </form>
+
+            <p className="mt-8 text-center text-xs text-slate-400">
+              InterviewPrep AI · Your career preparation companion
+            </p>
+
+          </div>
+        </div>
       </div>
     </main>
   );
 }
+
 
   return (
     <main
@@ -567,81 +706,6 @@ if (!token) {
   }`}
 >
 
-<div
-  className={`flex items-center justify-between border-b px-6 py-3 ${
-    theme === "dark"
-      ? "border-slate-700 bg-slate-950"
-      : "border-stone-200 bg-[#f5f6f2]"
-  }`}
->
-  <p
-    className={`text-xs font-medium tracking-wide ${
-      theme === "dark" ? "text-slate-400" : "text-stone-500"
-    }`}
-  >
-    WORKSPACE SETTINGS
-  </p>
-
-  <button
-    type="button"
-    onClick={() =>
-      setTheme((current) =>
-        current === "light" ? "dark" : "light"
-      )
-    }
-    aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-    className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
-      theme === "dark"
-        ? "border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800"
-        : "border-stone-300 bg-white text-stone-700 hover:bg-stone-100"
-    }`}
-  >
-    {theme === "dark" ? (
-      <>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2" />
-          <path d="M12 20v2" />
-          <path d="m4.93 4.93 1.42 1.42" />
-          <path d="m17.65 17.65 1.42 1.42" />
-          <path d="M2 12h2" />
-          <path d="M20 12h2" />
-          <path d="m6.35 17.65-1.42 1.42" />
-          <path d="m19.07 4.93-1.42 1.42" />
-        </svg>
-        Light appearance
-      </>
-    ) : (
-      <>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
-        </svg>
-        Dark appearance
-      </>
-    )}
-  </button>
-</div>
-{token && !activeInterview && <div className="mx-auto max-w-5xl p-4"><button className="rounded bg-emerald-800 px-4 py-2 text-white" onClick={()=>setCodingOpen(v=>!v)}>{codingOpen?"Close coding platform":"Open coding platform"}</button>{codingOpen && <CodingPanel api={API_BASE} token={token}/>}</div>}
 {activeInterview && (
   <div className="mx-auto max-w-3xl p-6">
     <button
@@ -693,7 +757,7 @@ if (!token) {
         className={`mt-5 rounded-lg px-4 py-2 font-medium text-white transition disabled:opacity-50 ${
   isListening
     ? "bg-red-700 hover:bg-red-800"
-    : "bg-emerald-800 hover:bg-emerald-900"
+    : "bg-indigo-800 hover:bg-indigo-900"
 }`}
       >
         {isListening ? "⏹ Stop Recording" : "🎤 Start Voice Input"}
@@ -704,7 +768,7 @@ if (!token) {
         onChange={(event) => setAnswer(event.target.value)}
         placeholder="Type your answer here..."
         rows={6}
-        className={`mt-5 w-full rounded-xl border p-4 text-sm outline-none transition-colors focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 ${
+        className={`mt-5 w-full rounded-xl border p-4 text-sm outline-none transition-colors focus:border-indigo-700 focus:ring-2 focus:ring-indigo-700/15 ${
   theme === "dark"
     ? "border-slate-600 bg-slate-800 text-white placeholder:text-slate-400"
     : "border-stone-300 bg-white text-stone-900 placeholder:text-stone-400"
@@ -716,7 +780,7 @@ if (!token) {
         <button
           onClick={handleEvaluateAnswer}
           disabled={evaluating || !answer.trim()}
-          className="mt-4 rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white transition hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-4 rounded-lg bg-indigo-800 px-5 py-3 font-semibold text-white transition hover:bg-indigo-900 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {evaluating ? "Evaluating with AI..." : "Submit Answer"}
         </button>
@@ -728,12 +792,63 @@ className={`mt-5 rounded-xl border p-5 ${
     : "border-stone-200 bg-[#f5f6f2] text-stone-900"
 }`}
 >
-          <h4 className="text-xl font-bold">
-            Your Score: {evaluation.score}/100
-          </h4>
+          
+<div className="mb-6 rounded-2xl bg-gradient-to-br from-indigo-950 via-indigo-800 to-purple-700 p-6 text-white shadow-lg">
 
-          <p className="mt-2 font-semibold">AI Feedback</p>
-          <p className="mt-1">{evaluation.feedback}</p>
+  <p className="text-xs font-bold tracking-widest text-indigo-200">
+    ANSWER EVALUATION
+  </p>
+
+  <div className="mt-6 flex flex-wrap items-center gap-6">
+
+    <div
+      className="flex h-32 w-32 shrink-0 items-center justify-center rounded-full"
+      style={{
+        background: `conic-gradient(#a5b4fc ${evaluation.score}%, rgba(255,255,255,0.15) 0)`
+      }}
+    >
+      <div className="flex h-28 w-28 flex-col items-center justify-center rounded-full bg-indigo-950">
+
+        <span className="text-4xl font-extrabold">
+          {evaluation.score}
+        </span>
+
+        <span className="text-sm text-indigo-300">
+          out of 100
+        </span>
+
+      </div>
+    </div>
+
+    <div className="flex-1">
+      <h4 className="text-2xl font-bold">
+        {evaluation.score >= 80
+          ? "Excellent Answer!"
+          : evaluation.score >= 60
+          ? "Good Effort!"
+          : "Keep Practicing!"}
+      </h4>
+
+      <p className="mt-2 text-sm text-indigo-200">
+        Your answer has been evaluated by AI.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<div className="rounded-2xl border border-indigo-200 bg-indigo-50 p-5 dark:border-indigo-800 dark:bg-slate-900">
+
+  <h4 className="mb-3 text-lg font-bold text-indigo-700 dark:text-indigo-300">
+    AI Feedback
+  </h4>
+
+  <p className="whitespace-pre-wrap leading-7 text-slate-700 dark:text-slate-300">
+    {evaluation.feedback}
+  </p>
+
+</div>
+
 
           {currentQuestionIndex <
           activeInterview.questions.length - 1 ? (
@@ -743,7 +858,7 @@ className={`mt-5 rounded-xl border p-5 ${
                 setAnswer("");
                 setEvaluation(null);
               }}
-className="mt-4 rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white transition hover:bg-emerald-900"            >
+className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-4 font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-indigo-500/30">
               Next Question →
             </button>
           ) : (
@@ -788,8 +903,7 @@ className="mt-4 rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white tra
       );
     }
   }}
-  className="mt-4 rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white transition hover:bg-emerald-900"
->
+  className="mt-6 w-full rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-4 font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-emerald-500/30">
   Finish Interview
 </button>
 
@@ -810,7 +924,7 @@ className="mt-4 rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white tra
 >
   <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
     <a href="#dashboard" className="flex items-center gap-3">
-      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-800 text-white">
+      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-800 text-white">
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -841,25 +955,26 @@ className="mt-4 rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white tra
     >
       <a
         href="#dashboard"
-        className="text-emerald-800 hover:text-emerald-900 dark:text-emerald-400"
+        className="text-indigo-800 hover:text-indigo-900 dark:text-indigo-400"
       >
         Dashboard
       </a>
       <a
         href="#interviews"
-        className="transition hover:text-emerald-800 dark:hover:text-emerald-400"
+        className="transition hover:text-indigo-800 dark:hover:text-indigo-400"
       >
         Interviews
       </a>
       <a
         href="#how-it-works"
-        className="transition hover:text-emerald-800 dark:hover:text-emerald-400"
+        className="transition hover:text-indigo-800 dark:hover:text-indigo-400"
       >
         How it works
       </a>
     </nav>
 
     <div className="relative flex items-center gap-3">
+      <button type="button" onClick={() => setTheme(current => current === "light" ? "dark" : "light")} aria-label="Toggle appearance" className="rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700">{theme === "dark" ? "☀ Light" : "☾ Dark"}</button>
       <div className="hidden text-right sm:block">
         <p
           className={`text-sm font-semibold ${
@@ -879,7 +994,7 @@ className="mt-4 rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white tra
   onClick={() => setShowProfileMenu((prev) => !prev)}
   aria-label="Toggle profile menu"
   aria-expanded={showProfileMenu}
-  className="flex h-10 w-10 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-emerald-900 transition hover:bg-emerald-100 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2"
+  className="flex h-10 w-10 items-center justify-center rounded-full border border-indigo-200 bg-indigo-50 text-indigo-900 transition hover:bg-indigo-100 focus:outline-none focus:ring-2 focus:ring-indigo-700 focus:ring-offset-2"
 >
 
   <svg
@@ -939,99 +1054,90 @@ className="mt-4 rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white tra
 
       <div id="dashboard" className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
        
-<section
-  className={`rounded-2xl border p-7 sm:p-10 ${
-    theme === "dark"
-      ? "border-slate-700 bg-slate-900"
-      : "border-stone-200 bg-[#f0f3ed]"
-  }`}
+<section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-indigo-700 p-8 text-white shadow-xl sm:p-14">
+  <div className="relative z-10 max-w-2xl lg:max-w-[55%]">
+    <p className="text-xs font-bold uppercase tracking-widest text-indigo-200">Your AI-powered career companion</p>
+    <h1 className="mt-5 text-4xl font-bold tracking-tight sm:text-6xl">Your dream job<br />starts here.</h1>
+    <p className="mt-5 max-w-lg text-lg leading-8 text-indigo-100">Practice smarter with AI interviews, voice-based sessions and timed coding challenges.</p>
+    <a href="#interviews" className="mt-8 inline-flex rounded-xl bg-white px-6 py-3 font-semibold text-indigo-900 transition hover:bg-indigo-100">Start practising →</a>
+  </div>
+  <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-96 w-96 rounded-full border border-white/20 bg-white/5" />
+  
+  <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 right-20 h-96 w-96 rounded-full border border-white/20 bg-white/5" />
+
+<div
+  aria-hidden="true"
+  className="ai-preview absolute right-14 top-1/2 z-10 hidden w-72 -translate-y-1/2 rounded-3xl border border-white/20 bg-white/10 p-6 shadow-2xl backdrop-blur-xl lg:block"
 >
-  <div className="max-w-2xl">
-    <p className="text-sm font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
-      YOUR INTERVIEW WORKSPACE
-    </p>
+  <div className="flex items-center gap-2 text-sm text-indigo-100">
+    <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-green-400" />
+    AI Interviewer
+  </div>
 
-    <h1
-      className={`mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-5xl ${
-        theme === "dark" ? "text-white" : "text-stone-900"
-      }`}
+  <div className="mx-auto mt-6 flex h-24 w-24 items-center justify-center rounded-full bg-indigo-500 shadow-lg shadow-indigo-500/40">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      className="h-12 w-12 text-white"
     >
-      Prepare well.
-      <br />
-      Walk in with confidence.
-    </h1>
+      <rect x="3" y="6" width="18" height="14" rx="4" />
+      <path d="M12 2v4M9 15h6" />
+      <circle cx="8" cy="11" r="1" />
+      <circle cx="16" cy="11" r="1" />
+    </svg>
+  </div>
 
-    <p
-      className={`mt-4 max-w-xl text-base leading-7 ${
-        theme === "dark" ? "text-slate-300" : "text-stone-600"
-      }`}
-    >
-      Practise role-specific interview questions, review your answers,
-      and build confidence one session at a time.
-    </p>
+  <div className="mt-6 flex h-10 items-center justify-center gap-1.5">
+    {[12, 24, 16, 36, 22, 40, 28, 16, 30, 12].map(
+      (height, index) => (
+        <span
+          key={index}
+          className="ai-wave w-1.5 rounded-full bg-indigo-300"
+          style={{
+            height: `${height}px`,
+            animationDelay: `${index * 0.12}s`,
+          }}
+        />
+      )
+    )}
+  </div>
 
-    <a
-      href="#interviews"
-      className="mt-7 inline-flex items-center gap-2 rounded-lg bg-emerald-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2"
-    >
-      Explore interviews
-      <span aria-hidden="true">→</span>
-    </a>
+  <div className="mt-5 rounded-xl bg-white/10 p-4 text-center text-sm text-indigo-100">
+    "Tell me about yourself."
+  </div>
+
+  <p className="mt-4 text-center text-xs text-indigo-200">
+    AI-powered interview practice
+  </p>
+</div>
+
+</section>
+<section className="mt-10">
+  <h2 className="text-2xl font-bold tracking-tight">Choose your practice mode</h2>
+  <p className="mt-2 text-slate-500 dark:text-slate-400">Build confidence one session at a time.</p>
+  <div className="mt-5 grid gap-5 md:grid-cols-3">
+    {[
+      { icon: "✦", title: "AI Mock Interview", text: "Role-specific questions and personalized feedback.", action: "Explore interviews", coding: false },
+      { icon: "◉", title: "Video Interview", text: "Start an interview and enable video mode to practise aloud.", action: "Choose an interview", coding: false },
+      { icon: "</>", title: "Coding Assessment", text: "Solve three coding challenges in a 45-minute assessment.", action: codingOpen ? "Close coding platform" : "Open coding platform", coding: true },
+    ].map(item => (
+      <article key={item.title} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900">
+        <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-100 text-xl font-bold text-indigo-700">{item.icon}</div>
+        <h3 className="text-lg font-bold">{item.title}</h3>
+        <p className="mb-6 mt-2 flex-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{item.text}</p>
+        {item.coding ? <button type="button" disabled={!!activeInterview} onClick={() => setCodingOpen(v => !v)} className="rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50">{item.action} →</button> : <a href="#interviews" className="rounded-xl border border-indigo-200 px-4 py-3 text-center text-sm font-semibold text-indigo-700 hover:bg-indigo-50 dark:text-indigo-300 dark:hover:bg-slate-800">{item.action} →</a>}
+      </article>
+    ))}
   </div>
 </section>
+{token && !activeInterview && codingOpen && <div className="mt-8"><CodingPanel api={API_BASE} token={token}/></div>}
 
-
-       
-<section className="mt-10 grid gap-5 sm:grid-cols-3">
-  {[
-    {
-      icon: "01",
-      title: "Personalized Practice",
-      text: "Prepare with questions tailored to your target role.",
-    },
-    {
-      icon: "02",
-      title: "Voice Interviews",
-      text: "Practise answering questions out loud.",
-    },
-    {
-      icon: "03",
-      title: "Performance Feedback",
-      text: "Review your answers and identify areas to improve.",
-    },
-  ].map((item) => (
-    <div
-      key={item.title}
-      className={`rounded-xl border p-6 transition-colors ${
-        theme === "dark"
-          ? "border-slate-700 bg-slate-900 hover:border-emerald-700"
-          : "border-stone-200 bg-white hover:border-emerald-700"
-      }`}
-    >
-      <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-sm font-semibold text-emerald-800">
-        {item.icon}
-      </div>
-
-      <h2 className="font-semibold tracking-tight">
-        {item.title}
-      </h2>
-
-      <p
-        className={`mt-2 text-sm leading-6 ${
-          theme === "dark" ? "text-slate-400" : "text-stone-600"
-        }`}
-      >
-        {item.text}
-      </p>
-    </div>
-  ))}
-</section>
-
-
-        <section id="interviews" className="mt-12">
+<section id="interviews" className="mt-12">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
-              <p className="text-sm font-semibold tracking-wider text-emerald-800 dark:text-emerald-400">
+              <p className="text-sm font-semibold tracking-wider text-indigo-800 dark:text-indigo-400">
   GET STARTED
 </p>
               <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
@@ -1049,7 +1155,7 @@ className="mt-4 rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white tra
     onChange={(event) => setSearch(event.target.value)}
     placeholder="Search interviews..."
     aria-label="Search interviews"
-    className={`w-full rounded-xl border px-4 py-3 text-sm outline-none transition-colors focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 ${
+    className={`w-full rounded-xl border px-4 py-3 text-sm outline-none transition-colors focus:border-indigo-700 focus:ring-2 focus:ring-indigo-700/15 ${
   theme === "dark"
     ? "border-slate-700 bg-slate-900 text-white placeholder:text-slate-400"
     : "border-stone-300 bg-white text-stone-900 placeholder:text-stone-400"
@@ -1062,7 +1168,7 @@ className="mt-4 rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white tra
       setShowForm(!showForm);
       setFormMessage("");
     }}
-    className="rounded-xl bg-emerald-800 px-5 py-3 font-semibold text-white transition hover:bg-emerald-900"
+    className="rounded-xl bg-indigo-800 px-5 py-3 font-semibold text-white transition hover:bg-indigo-900"
   >
     + Create Interview
   </button>
@@ -1105,7 +1211,7 @@ className={`mt-5 rounded-xl border p-4 shadow-sm transition-colors ${
           value={title}
           onChange={(event) => setTitle(event.target.value)}
           placeholder="e.g. React Interview"
-          className={`w-full rounded-xl border px-4 py-3 text-sm outline-none focus:border-emerald-700 ${
+          className={`w-full rounded-xl border px-4 py-3 text-sm outline-none focus:border-indigo-700 ${
   theme === "dark"
     ? "border-slate-600 bg-slate-800 text-white placeholder:text-slate-400"
     : "border-slate-200 bg-white text-slate-900"
@@ -1121,7 +1227,7 @@ className={`mt-5 rounded-xl border p-4 shadow-sm transition-colors ${
           value={role}
           onChange={(event) => setRole(event.target.value)}
           placeholder="e.g. Frontend Developer"
-          className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-emerald-700"
+          className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-indigo-700"
         />
       </div>
 
@@ -1132,7 +1238,7 @@ className={`mt-5 rounded-xl border p-4 shadow-sm transition-colors ${
         <select
           value={experienceLevel}
           onChange={(event) => setExperienceLevel(event.target.value)}
-          className={`w-full rounded-xl border px-4 py-3 text-sm outline-none focus:border-emerald-700 ${
+          className={`w-full rounded-xl border px-4 py-3 text-sm outline-none focus:border-indigo-700 ${
   theme === "dark"
     ? "border-slate-600 bg-slate-800 text-white"
     : "border-slate-200 bg-white text-slate-900"
@@ -1146,7 +1252,7 @@ className={`mt-5 rounded-xl border p-4 shadow-sm transition-colors ${
     </div>
       {!editingId && <div className="mt-4">
         <label htmlFor="interview-type" className="mb-2 block text-sm font-medium">Interview type</label>
-        <select id="interview-type" value={interviewType} onChange={(event) => setInterviewType(event.target.value)} className={`w-full rounded-xl border px-4 py-3 text-sm outline-none focus:border-emerald-700 ${theme === "dark" ? "border-slate-600 bg-slate-800 text-white" : "border-slate-200 bg-white text-slate-900"}`}>
+        <select id="interview-type" value={interviewType} onChange={(event) => setInterviewType(event.target.value)} className={`w-full rounded-xl border px-4 py-3 text-sm outline-none focus:border-indigo-700 ${theme === "dark" ? "border-slate-600 bg-slate-800 text-white" : "border-slate-200 bg-white text-slate-900"}`}>
           <option>Technical</option><option>HR</option><option>Mixed</option>
         </select>
       </div>}
@@ -1202,8 +1308,8 @@ className={`mt-5 rounded-xl border p-4 shadow-sm transition-colors ${
     <button
       type="submit"
       disabled={creating}
-      className="mt-5 rounded-xl bg-emerald-800 px-5 py-3 font-semibold text-white transition 
-      hover:bg-emerald-900 disabled:opacity-50"
+      className="mt-5 rounded-xl bg-indigo-800 px-5 py-3 font-semibold text-white transition 
+      hover:bg-indigo-900 disabled:opacity-50"
     >
   {editingId
     ? updating
@@ -1235,25 +1341,54 @@ className={`mt-5 rounded-xl border p-4 shadow-sm transition-colors ${
   </form>
 )}
 
+
 {formMessage && (
-  <p
-  className={`mt-4 text-sm ${
-    theme === "dark" ? "text-emerald-400" : "text-emerald-800"
-  }`}
-  role="status"
->
-  {formMessage}
-</p>
+  <div
+    role="status"
+    className={`mt-6 rounded-2xl border p-6 shadow-sm ${
+      theme === "dark"
+        ? "border-indigo-800 bg-indigo-950/40 text-indigo-200"
+        : "border-indigo-200 bg-indigo-50 text-indigo-900"
+    }`}
+  >
+    {formMessage === "Interview completed! Your results are saved." ? (
+      <div className="flex flex-col items-center py-4 text-center">
+
+        <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15 text-3xl text-emerald-500">
+          ✓
+        </div>
+
+        <h3 className="text-2xl font-bold">
+          Interview Completed!
+        </h3>
+
+        <p className="mt-2 text-sm opacity-80">
+          Congratulations on completing your mock interview.
+        </p>
+
+        <span className="mt-5 rounded-full bg-emerald-500/15 px-4 py-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+          Results saved successfully
+        </span>
+
+      </div>
+    ) : (
+      <p className="text-sm font-medium">
+        {formMessage}
+      </p>
+    )}
+  </div>
 )}
+
           <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {filteredInterviews.map((interview) => (
-              <article
-                key={interview._id}
-                className={`flex flex-col rounded-xl border p-5 transition-all duration-200 hover:border-emerald-700 hover:shadow-md ${
-  theme === "dark"
-    ? "border-slate-700 bg-slate-900 text-white"
-    : "border-stone-200 bg-white text-stone-900"
-}`}              >
+         <article
+  key={interview._id}
+  className={`group flex flex-col rounded-2xl border p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-400 hover:shadow-xl ${
+    theme === "dark"
+      ? "border-slate-700 bg-slate-900 text-white"
+      : "border-slate-200 bg-white text-slate-900"
+  }`}
+>
                 
 <div className="flex items-start justify-between gap-3">
   <span
@@ -1261,8 +1396,8 @@ className={`mt-5 rounded-xl border p-4 shadow-sm transition-colors ${
 className={`rounded-md px-2.5 py-1 text-xs font-medium ${
   interview.status === "completed"
     ? theme === "dark"
-      ? "bg-emerald-950 text-emerald-300"
-      : "bg-emerald-50 text-emerald-800"
+      ? "bg-indigo-950 text-indigo-300"
+      : "bg-indigo-50 text-indigo-800"
     : theme === "dark"
       ? "bg-stone-800 text-stone-300"
       : "bg-stone-100 text-stone-700"
@@ -1319,7 +1454,7 @@ className={`rounded-md px-2.5 py-1 text-xs font-medium ${
   <span>• {interview.interviewType || "Technical"} · AI-powered practice</span>
   {interview.score !== null && interview.score !== undefined && (
     
-<span className="font-semibold text-emerald-800 dark:text-emerald-400">
+<span className="font-semibold text-indigo-800 dark:text-indigo-400">
   Score: {interview.score}/100
 </span>
 
@@ -1379,7 +1514,7 @@ onClick={async () => {
   }
 }}
 
-    className="flex-1 rounded-xl bg-emerald-800 px-4 py-3 font-semibold text-white transition hover:bg-emerald-900"
+    className="flex-1 rounded-xl bg-indigo-800 px-4 py-3 font-semibold text-white transition hover:bg-indigo-900"
   >
     Start practicing →
   </button>
@@ -1446,7 +1581,7 @@ className={`rounded-xl border px-4 py-3 text-sm font-semibold transition-colors 
               { number: "03", title: "Review your feedback", text: "Discover strengths and areas you can improve." },
             ].map((step) => (
               <div key={step.number}>
-                <p className="text-sm font-bold tracking-widest text-emerald-800 dark:text-emerald-400">
+                <p className="text-sm font-bold tracking-widest text-indigo-800 dark:text-indigo-400">
                   STEP {step.number}
                 </p>
                 <h3 className="mt-3 font-bold">{step.title}</h3>

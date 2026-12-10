@@ -257,11 +257,9 @@ export default function CodingPanel({
   }
 
   const button =
-    "rounded-lg bg-emerald-800 px-4 py-2 text-white disabled:opacity-50";
-
+  "rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:opacity-50";
   const field =
-    "w-full rounded-lg border bg-transparent p-3";
-
+  "w-full rounded-xl border border-slate-300 bg-transparent p-3 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700";
   const score =
     assessment?.scores?.reduce((a, b) => a + b, 0) || 0;
 
@@ -269,7 +267,7 @@ export default function CodingPanel({
   const seconds = remaining % 60;
 
   return (
-    <section className="mx-auto my-6 max-w-6xl rounded-xl border p-6">
+    <section className="mx-auto my-8 max-w-7xl rounded-3xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-950">
       <h2 className="mb-4 text-2xl font-bold">
         Online Coding Assessment
       </h2>
@@ -335,7 +333,7 @@ export default function CodingPanel({
 
       {assessment && (
         <>
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-emerald-900 p-4 text-white">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-slate-950 via-indigo-950 to-indigo-700 p-6 text-white shadow-lg">
             <div>
               <h3 className="font-bold">
                 {assessment.difficulty} Assessment
@@ -343,7 +341,7 @@ export default function CodingPanel({
               <p>{assessment.company || "General Coding Test"}</p>
             </div>
 
-            <div className="text-2xl font-bold">
+            <div className="rounded-xl border border-white/20 bg-white/10 px-6 py-3 font-mono text-3xl font-bold tabular-nums text-amber-300">
               {ended
                 ? "Test ended"
                 : `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`}
@@ -358,7 +356,7 @@ export default function CodingPanel({
                 onClick={() => changeQuestion(i)}
                 className={`rounded-lg border px-4 py-2 ${
                   index === i
-                    ? "bg-emerald-800 text-white"
+                    ? "bg-indigo-600 text-white shadow-md"
                     : ""
                 }`}
               >
@@ -368,7 +366,7 @@ export default function CodingPanel({
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="rounded-lg border p-4">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-900">
               <h3 className="mb-3 text-xl font-bold">
                 {index + 1}. {assessment.questions[index].title}
               </h3>
@@ -414,7 +412,7 @@ export default function CodingPanel({
                 disabled={ended || busy}
                 spellCheck={false}
                 placeholder="Write your solution here..."
-                className="min-h-80 w-full rounded-lg bg-slate-900 p-4 font-mono text-white"
+                className="min-h-[380px] w-full rounded-2xl border border-slate-700 bg-[#0d1117] p-5 font-mono text-sm leading-7 text-slate-100 outline-none focus:border-indigo-500"
                 value={codes[index] || ""}
                 onChange={(e) => {
                   const value = e.target.value;
@@ -443,7 +441,7 @@ export default function CodingPanel({
                 </button>
 
                 <button
-                  className={button}
+                  className="rounded-xl bg-emerald-600 px-5 py-3 font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-50"
                   disabled={ended || busy}
                   onClick={() => runCode(true)}
                 >
@@ -482,12 +480,12 @@ export default function CodingPanel({
           </div>
 
           {ended && (
-            <div className="my-5 rounded-lg border border-emerald-600 p-5">
-              <h3 className="text-xl font-bold">
-                Assessment Result
-              </h3>
+  <div className="my-6 rounded-3xl border border-indigo-200 bg-gradient-to-br from-indigo-50 to-purple-100 p-8 shadow-lg dark:border-indigo-800 dark:from-slate-900 dark:to-indigo-950">
+    <h3 className="text-xl font-bold">
+      Assessment Result
+    </h3>
 
-              <p className="my-3 text-3xl font-bold">
+              <p className="my-5 text-6xl font-extrabold tracking-tight text-indigo-600 dark:text-indigo-400">
                 {Math.round((score / 9) * 100)}%
               </p>
 
@@ -524,12 +522,24 @@ export default function CodingPanel({
         </>
       )}
 
-      <pre className="my-4 whitespace-pre-wrap rounded-lg border p-4">
-        {busy ? "Processing..." : result || "Output will appear here."}
-      </pre>
+      <div className="my-6 overflow-hidden rounded-2xl border border-slate-700 bg-[#0d1117]">
+  <div className="flex items-center gap-2 border-b border-slate-700 bg-slate-900 px-5 py-3">
+    <span className="h-3 w-3 rounded-full bg-red-500" />
+    <span className="h-3 w-3 rounded-full bg-yellow-500" />
+    <span className="h-3 w-3 rounded-full bg-green-500" />
+
+    <span className="ml-3 text-sm font-semibold text-slate-300">
+      Execution Console
+    </span>
+  </div>
+
+  <pre className="min-h-24 overflow-auto whitespace-pre-wrap p-5 font-mono text-sm text-slate-200">
+    {busy ? "Processing..." : result || "Output will appear here."}
+  </pre>
+</div>
 
       {showHistory && (
-        <div className="mt-5 rounded-lg border p-4">
+        <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
           <h3 className="mb-3 text-xl font-bold">
             My Assessment History
           </h3>
